@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="f4ebf0e8-240e-40e5-b916-5ecb0519e88d" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="mule-pom-botFlow" doc:id="4adab3eb-3215-4df8-b3cd-f1f930e3a392" >
+		<http:listener doc:name="Basic Listener" doc:id="805df099-7e0c-4c73-a691-c1fcda77155e" config-ref="HTTP_Listener_config" path="/bot" allowedMethods="POST"/>
+		<logger level="INFO" doc:name="Flow Started" doc:id="e1caf397-0b6c-459c-bc33-c646766aef01" message='#["Flow Started"]'/>
+		<ee:transform doc:name="Transform Message" doc:id="69aed492-3e9a-4a64-b6a1-707d3086b7cb" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload.SalesOrderDetailsSyncProcessor.SalesOrderDetail_Sync]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Payload Logger" doc:id="58f5ef57-01d8-482f-890f-de124d2b8852" message="#[payload]"/>
+	</flow>
+</mule>
